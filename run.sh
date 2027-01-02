@@ -27,6 +27,7 @@ start() {
     docker build -t "$IMAGE" docker
     docker run --rm -it --init --name "$NAME" \
         --env DISPLAY --env QT_X11_NO_MITSHM=1 \
+        --env GZ_SIM_RESOURCE_PATH=/workspace/simulator/rover_sim/models \
         --volume /tmp/.X11-unix:/tmp/.X11-unix:ro \
         --volume "$PWD:/workspace" \
         --shm-size 512m \
@@ -36,7 +37,7 @@ start() {
 
 case "${1:-}" in
     sim)
-        start gz sim shapes.sdf
+        start gz sim simulator/rover_sim/worlds/flat.sdf
         ;;
     shell)
         if [[ -n $(docker ps -q --filter "name=^${NAME}$") ]]; then
