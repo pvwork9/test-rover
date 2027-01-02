@@ -37,7 +37,7 @@ start() {
 
 case "${1:-}" in
     sim)
-        start gz sim simulator/rover_sim/worlds/flat.sdf
+        start ros2 launch simulator/rover_sim/launch/sim.launch.py
         ;;
     shell)
         if [[ -n $(docker ps -q --filter "name=^${NAME}$") ]]; then

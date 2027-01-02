@@ -25,7 +25,7 @@ Every step follows the same loop:
 
 | Topic | Decision | Reason |
 | --- | --- | --- |
-| System | ROS 2 Lyrical, Ubuntu 26.04 and Gazebo Jetty, all in Docker | Required by the task. Your laptop stays on Ubuntu 20 |
+| System | ROS 2 Lyrical, Ubuntu 26.04 and Gazebo Jetty, all in Docker | Required by the task. Your laptop stays on Ubuntu 22.04 |
 | Camera | Stereo camera | Required by the task |
 | Extra sensors | Wheel encoders and an IMU | Confirmed by the company |
 | Position | robot_localization, without GPS and without a map | Only the position since the start is needed |
